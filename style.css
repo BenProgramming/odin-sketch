@@ -1,0 +1,19 @@
+* {
+  background-color: aqua;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  background-color: navajowhite;
+
+  width: auto;
+
+  align-items: center;
+}
+
+.flex-row {
+  display: flex;
+  flex: 1;
+}
