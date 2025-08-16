@@ -3,18 +3,39 @@ const gridBtn = document.querySelector('#create-grid-btn');
 const rowIn = document.querySelector('#row-num-input');
 const colIn = document.querySelector('#col-num-input');
 
-let NUMBER_OF_ROWS = 4;
-let NUMBER_OF_COLUMNS = 16;
-let oriGridCreated = false;
+let num_of_rows;
+let num_of_cols;
+
+let cur_col_val;
+let cur_row_val;
+
 gridBtn.addEventListener('click', () => {
-  if (!oriGridCreated) {
+  if (checkInputChange()) {
+    num_of_rows = Number(rowIn.value);
+    num_of_cols = Number(colIn.value);
     createOriginalGrid();
-    oriGridCreated = true;
+    cur_col_val = num_of_rows;
+    cur_row_val = num_of_cols;
+  } else {
+    window.alert(`Please enter a non-zero or a different set of inputs for your grid`);
   }
-  window.alert(`col: ${colIn.value} & row: ${rowIn.value} input`);
 });
 
-// Original to be 16x16
+function checkInputChange() {
+  // Hasn't ran before
+  if ((cur_col_val === undefined && cur_row_val === undefined) && (Number(colIn.value) > 0) && (Number(colIn.value) > 0)) {
+    return true;
+  } else if (!(cur_col_val === undefined || cur_row_val === undefined) && (Number(colIn.value) > 0) && (Number(colIn.value) > 0) && !(cur_col_val === Number(colIn.value) && Number(rowIn.value) === cur_row_val)) { // Has ran and inputs are different
+    return true;
+  }
+  return false;
+}
+
+// TODO: Validate input
+// function validateInput() {}
+
+// TODO: Remove grid when there is a change in the inputs
+
 function createOriginalGrid() {
   const outerContainer = document.createElement('div');
 
@@ -28,12 +49,12 @@ function createOriginalGrid() {
 
   gridAnchor.append(outerContainer);
 
-  for (let i = 0; i < NUMBER_OF_COLUMNS; i++) {
+  for (let i = 0; i < num_of_cols; i++) {
     // Create single flex div to have four children attached
     const rowDiv = document.createElement('div');
     addParentStyling(rowDiv);
 
-    for (let j = 0; j < NUMBER_OF_ROWS; j++) {
+    for (let j = 0; j < num_of_rows; j++) {
       // Create four children divs that follow the proper class properties
       //   to allow the trace effect
       const childDiv = document.createElement('div');
