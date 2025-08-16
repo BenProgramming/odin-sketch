@@ -10,33 +10,49 @@ let cur_col_val;
 let cur_row_val;
 
 gridBtn.addEventListener('click', () => {
-  if (checkInputChange()) {
+  if (validateInput(rowIn.value) && validateInput(colIn.value)) {
     num_of_rows = Number(rowIn.value);
     num_of_cols = Number(colIn.value);
+    if (checkInputChange()) {
     createOriginalGrid();
-    cur_col_val = num_of_rows;
-    cur_row_val = num_of_cols;
-  } else {
-    window.alert(`Please enter a non-zero or a different set of inputs for your grid`);
+    cur_col_val = num_of_cols;
+    cur_row_val = num_of_rows;
+    } else {
+      improperInputAlert();
+    }
   }
 });
 
 function checkInputChange() {
-  // Hasn't ran before
-  if ((cur_col_val === undefined && cur_row_val === undefined) && (Number(colIn.value) > 0) && (Number(colIn.value) > 0)) {
+  if (!existingGrid) {
     return true;
-  } else if (!(cur_col_val === undefined || cur_row_val === undefined) && (Number(colIn.value) > 0) && (Number(colIn.value) > 0) && !(cur_col_val === Number(colIn.value) && Number(rowIn.value) === cur_row_val)) { // Has ran and inputs are different
+  } else if (cur_col_val !== num_of_cols || cur_row_val !== num_of_rows) {
     return true;
   }
   return false;
 }
 
-// TODO: Validate input
-// function validateInput() {}
+// Input Number less than 100 and greater than 0
+function validateInput(input) {
+  const numTypeInput = Number(input);
+  if (numTypeInput > 0 && numTypeInput <= 100 && typeof(numTypeInput) === 'number') {
+    return true;
+  }
+  improperInputAlert();
+  return false;
+}
 
-// TODO: Remove grid when there is a change in the inputs
+function improperInputAlert() {
+  window.alert(`Please enter a non-zero or a different set of inputs for your grid`);
+}
 
+let existingGrid = false;
 function createOriginalGrid() {
+  if (existingGrid) {
+    const gridToRemove = document.querySelector('#outer-container');
+    gridToRemove.remove();
+  }
+
   const outerContainer = document.createElement('div');
 
   outerContainer.style.display = 'flex';
@@ -65,8 +81,11 @@ function createOriginalGrid() {
     }
     outerContainer.appendChild(rowDiv);
   }
+  outerContainer.id = "outer-container";
+  existingGrid = true;
 }
 
+// Styling below for additions
 function assignFlexGrowOne(flexChildEle) {
   flexChildEle.style.flexBasis = '1';
 }
@@ -83,4 +102,8 @@ function addChildStyling(chldDiv) {
   chldDiv.style.boxSizing = 'border-box';
   chldDiv.style.backgroundColor = 'chartreuse'
 
+  // Add hover effect in on and off manner
+  chldDiv.addEventListener('mouseenter', () => {
+    chldDiv.style.backgroundColor = 'black';
+  })
 }
